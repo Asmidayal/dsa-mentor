@@ -1,4 +1,7 @@
-const API =  "https://dsa-mentor-qev6.onrender.com/api/ai/analyze";
+
+const BASE = "https://dsa-mentor-qev6.onrender.com";
+const HINTS_API = `${BASE}/api/ai/hints`;
+const SOLUTION_API = `${BASE}/api/ai/solution`;
 
 const statusEl = document.getElementById("status");
 const problemEl = document.getElementById("problem");
@@ -144,7 +147,7 @@ generateBtn.addEventListener("click", async () => {
   hide(complexityEl);
 
   try {
-    const res = await fetch(API, {
+    const res = await fetch(HINTS_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(currentProblem),
@@ -152,7 +155,7 @@ generateBtn.addEventListener("click", async () => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Failed to generate hints.");
 
-    help = data;
+    help = { hints: data.hints };
     unlockedHints = 1;
     hide(statusEl);
     renderHints();
@@ -163,8 +166,26 @@ generateBtn.addEventListener("click", async () => {
   }
 });
 
-revealBtn.addEventListener("click", () => {
-  renderSolution();
+revealBtn.addEventListener("click", async () => {
+  revealBtn.disabled = true;
+  setStatus("Loading solution…");
+  try {
+    const res = await fetch(SOLUTION_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(currentProblem),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Failed to load solution.");
+
+    help = { ...help, ...data };
+    hide(statusEl);
+    renderSolution();
+  } catch (error) {
+    setStatus(error.message || "Could not load the solution.");
+  } finally {
+    revealBtn.disabled = false;
+  }
 });
 
 detectProblem();

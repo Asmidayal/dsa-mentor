@@ -1,26 +1,32 @@
-import { generateDSAHelp } from "../services/geminiServices.js";
 
-export const analyzeProblem = async (req, res) => {
+import { generateHints, generateSolution } from "../services/geminiServices.js";
+
+function readProblem(req) {
+  const { title, description, platform, url, difficulty } = req.body || {};
+  if (!title && !description) return null;
+  return {
+    title: title || "Untitled problem",
+    description: description || "",
+    platform: platform || "Unknown",
+    url: url || "",
+    difficulty: difficulty || "",
+  };
+}
+
+const handler = (fn) => async (req, res) => {
+  const problem = readProblem(req);
+  if (!problem) {
+    return res.status(400).json({ error: "A problem title or description is required." });
+  }
   try {
-    const { title, description, platform, url, difficulty } = req.body || {};
-
-    if (!title && !description) {
-      return res.status(400).json({ error: "A problem title or description is required." });
-    }
-
-    const result = await generateDSAHelp({
-      title: title || "Untitled problem",
-      description: description || "",
-      platform: platform || "Unknown",
-      url: url || "",
-      difficulty: difficulty || "",
-    });
-
-    return res.json(result);
+    return res.json(await fn(problem));
   } catch (error) {
-    console.error("analyzeProblem failed:", error);
-    return res.status(500).json({
-      error: error.message || "Failed to generate hints from Gemini.",
+    console.error("AI request failed:", error?.cause || error);
+    return res.status(error.busy ? 503 : 500).json({
+      error: error.busy ? error.message : "Failed to generate help. Please try again.",
     });
   }
 };
+
+export const getHints = handler(generateHints);
+export const getSolution = handler(generateSolution);
