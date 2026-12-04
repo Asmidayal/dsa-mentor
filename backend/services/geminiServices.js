@@ -21,7 +21,7 @@ Keep the explanation under 5 sentences. If the statement is incomplete, assume t
 
 // Tried in order. Different models have separate capacity, so a 503 on one
 // usually does not hit the next.
-const MODELS = (process.env.GEMINI_MODELS || "gemini-2.5-flash")
+const MODELS = (process.env.GEMINI_MODELS || "gemini-3.5-flash-lite")
   .split(",").map((m) => m.trim()).filter(Boolean);
 
 const RETRIES_PER_MODEL = 2;      // 1 try + 2 retries
