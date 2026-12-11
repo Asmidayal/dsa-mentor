@@ -1,5 +1,6 @@
-
 import { GoogleGenAI } from "@google/genai";
+import { cacheGet, cacheSet } from "./redisClient.js";
+import { buildKey } from "./cacheKey.js";
 
 /* ---------- Prompts: split so hints come back fast ---------- */
 
@@ -27,9 +28,8 @@ const MODELS = (process.env.GEMINI_MODELS || "gemini-3.5-flash-lite")
 const RETRIES_PER_MODEL = 2;      // 1 try + 2 retries
 const REQUEST_TIMEOUT_MS = 20000; // give up on a hung call
 const MAX_DESC_CHARS = 4000;      // don't send huge statements
-const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const TTL_SECONDS = { hints: 7 * 86400, solution: 30 * 86400 };
 
-const cache = new Map(); // key -> { value, expires }
 const inflight = new Map(); // key -> Promise (dedupes double clicks)
 
 /* ---------- Helpers ---------- */
@@ -67,10 +67,6 @@ Title: ${p.title}
 
 Problem statement:
 ${(p.description || "").slice(0, MAX_DESC_CHARS)}`;
-}
-
-function cacheKey(kind, p) {
-  return `${kind}|${p.url || ""}|${p.title}`;
 }
 
 /* ---------- Core call with retry + model fallback ---------- */
@@ -117,14 +113,16 @@ async function callGemini(systemPrompt, userPrompt, maxOutputTokens) {
 }
 
 async function cached(kind, problem, fn) {
-  const key = cacheKey(kind, problem);
-  const hit = cache.get(key);
-  if (hit && hit.expires > Date.now()) return hit.value;
-  if (inflight.has(key)) return inflight.get(key);
+  const key = buildKey(kind, problem);
+
+  const hit = await cacheGet(key); // Redis; any failure counts as a miss
+  if (hit) return hit;
+
+  if (inflight.has(key)) return inflight.get(key); // same-process dedupe
 
   const p = fn()
-    .then((value) => {
-      cache.set(key, { value, expires: Date.now() + CACHE_TTL_MS });
+    .then(async (value) => {
+      await cacheSet(key, value, TTL_SECONDS[kind]);
       return value;
     })
     .finally(() => inflight.delete(key));
@@ -138,9 +136,8 @@ export function generateHints(problem) {
   return cached("hints", problem, async () => {
     const out = await callGemini(HINTS_PROMPT, buildUserPrompt(problem), 600);
     const hints = Array.isArray(out.hints) ? out.hints.slice(0, 3) : [];
-    while (hints.length < 3) {
-      hints.push({ title: `Hint ${hints.length + 1}`, body: "Think about the constraints and which pattern fits." });
-    }
+    // Don't pad with filler: it would be cached for days. Fail so the user can retry.
+    if (hints.length < 3) throw new Error("Model returned fewer than 3 hints.");
     return {
       hints: hints.map((h, i) => ({
         title: h.title || `Hint ${i + 1}`,
