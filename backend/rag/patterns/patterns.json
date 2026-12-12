@@ -1,0 +1,455 @@
+[
+    {
+    "id": "two-pointers",
+    "name": "Two Pointers",
+    "signals": [
+      "sorted array",
+      "pair with target sum",
+      "remove duplicates in place",
+      "palindrome",
+      "reverse in place",
+      "two numbers that add up",
+      "container with most water"
+    ],
+    "noticeHints": [
+      "The input is sorted, or order matters between two ends.",
+      "You need to compare or combine two elements from different positions."
+    ],
+    "keyInsight": "With sorted data, moving a pointer from either end changes the sum predictably, so each step discards a whole set of impossible pairs.",
+    "dataStructures": ["two indices"],
+    "steps": [
+      "Place one pointer at each end, or both at the start.",
+      "Compare the values at the two pointers.",
+      "Move the pointer that can improve the result.",
+      "Stop when the pointers meet or cross."
+    ],
+    "pitfalls": [
+      "Forgetting that the array must be sorted for the end-pointer version to work."
+    ],
+    "examples": ["Valid Palindrome"],
+    "complexity": "O(n) time, O(1) space"
+  },
+  {
+    "id": "sliding-window",
+    "name": "Sliding Window",
+    "signals": [
+      "contiguous subarray",
+      "longest substring",
+      "shortest subarray",
+      "at most k distinct",
+      "window of size k",
+      "maximum sum subarray of size k"
+    ],
+    "noticeHints": [
+      "The answer is a contiguous range of the input.",
+      "You are looking for the best range that satisfies a condition."
+    ],
+    "keyInsight": "Grow the window from the right, and shrink it from the left when the condition breaks, so each element is added and removed at most once.",
+    "dataStructures": ["two indices", "hash map of counts"],
+    "steps": [
+      "Keep left and right indices and the window state.",
+      "Move right forward and update the state.",
+      "While the window is invalid, move left forward and update the state.",
+      "Record the best window each time it is valid."
+    ],
+    "pitfalls": [
+      "Forgetting to update the state when shrinking from the left."
+    ],
+    "examples": ["Maximum Average Subarray I"],
+    "complexity": "O(n) time"
+  },
+  {
+    "id": "fast-slow-pointers",
+    "name": "Fast Slow Pointers",
+    "signals": [
+      "linked list",
+      "cycle detection",
+      "middle element",
+      "palindrome",
+      "remove duplicates"
+     
+    ],
+    "noticeHints": [
+    "Unknown length or single-pass constraint",
+   " Cycle detection or entry point"
+
+    ],
+    "keyInsight": "moving one pointer faster than the other (e.g., 2 steps vs. 1 step, or a fixed step offset) creates a deterministic gap or meeting point in $O(1)$ space.",
+    "dataStructures": ["pointers/two indices"],
+    "steps": [
+        "Initialize slow and fast pointers (or set a fixed step gap) near the start.",
+    "Advance pointers at different speeds or step counts while guarding against null/out-of-bounds.",
+    "Check for a meeting point, target gap, or end of sequence.",
+    "Return the cycle status, entry node, middle element, or target position."
+     
+    ],
+    "pitfalls": [
+        "Dereferencing fast->next or fast->next->next without checking if fast or fast->next is null.",
+    "Using sorted-array or opposite-end pointer logic where step speeds are uniform or order-dependent.",
+    "Missing edge cases like an empty list, single-node list, or even-length middle choice."
+    ],
+    "examples": ["Detect Cycle in a Linked List"],
+    "complexity": "O(n) time, O(1) space"
+  },
+    {
+    "id": "hash-map",
+    "name": "Hash Map / Counting",
+    "signals": [
+      "frequency of elements",
+      "count occurrences",
+      "find a pair that sums to target",
+      "contains duplicate",
+      "anagram",
+      "first non-repeating",
+      "group by",
+      "seen before",
+      "subarray sum equals k"
+    ],
+    "noticeHints": [
+      "You keep needing to ask whether you have seen a value before.",
+      "A brute-force version re-scans the input for every element."
+    ],
+    "keyInsight": "Store what you have already seen, so each lookup that took O(n) becomes O(1), and you can solve it in a single pass.",
+    "dataStructures": ["hash map", "hash set"],
+    "steps": [
+      "Decide what to use as the key and what to store as the value.",
+      "Walk through the input once.",
+      "Look up the needed complement or count in the map before inserting the current element.",
+      "Update the map and the answer as you go."
+    ],
+    "pitfalls": [
+      "Inserting the current element before checking, which can match an element with itself."
+    ],
+    "examples": ["Valid Anagram"],
+    "complexity": "O(n) time, O(n) space"
+  },
+  {
+    "id": "linked-list",
+    "name": "Linked List Techniques",
+    "signals": [
+      "singly linked list",
+      "merge two sorted lists",
+      "remove nth node from end",
+      "delete node",
+      "add two numbers represented as lists",
+      "reorder list",
+      "head of the linked list"
+    ],
+    "noticeHints": [
+      "The head of the list might change or be removed.",
+      "You can only move forward through the nodes, and have no index access."
+    ],
+    "keyInsight": "A dummy node placed before the head removes the special cases for changing the head, and careful pointer rewiring avoids extra storage.",
+    "dataStructures": ["dummy node", "pointers to current and previous nodes"],
+    "steps": [
+      "Create a dummy node that points to the head.",
+      "Walk the list with a current pointer, keeping previous when needed.",
+      "Rewire next pointers to delete, insert or merge nodes.",
+      "Return dummy.next."
+    ],
+    "pitfalls": [
+      "Losing the rest of the list by overwriting next before saving it.",
+      "Forgetting to handle an empty list or a single node."
+    ],
+    "examples": ["Remove Linked List Elements"],
+    "complexity": "O(n) time, O(1) space"
+  },
+  {
+    "id": "linked-list-reversal",
+    "name": "In-place Linked List Reversal",
+    "signals": [
+      "reverse a linked list",
+      "reverse in groups of k",
+      "reverse a sublist between positions",
+      "reverse nodes in place",
+      "palindrome linked list",
+      "rotate list"
+    ],
+    "noticeHints": [
+      "The order of the nodes must be flipped, but you are not allowed extra space.",
+      "Each node's next link has to point backwards instead of forwards."
+    ],
+    "keyInsight": "Walk the list once and flip each node's next pointer to the previous node, saving the next node first so the rest of the list is not lost.",
+    "dataStructures": ["previous, current and next pointers"],
+    "steps": [
+      "Start with previous as null and current as the head.",
+      "Save current's next node.",
+      "Point current's next to previous.",
+      "Move previous and current one step forward, and repeat until current is null."
+    ],
+    "pitfalls": [
+      "Not saving the next node before rewiring, which breaks the list.",
+      "Returning the old head instead of previous."
+    ],
+    "examples": ["Reverse Linked List"],
+    "complexity": "O(n) time, O(1) space"
+  },
+    {
+    "id": "prefix-sum",
+    "name": "Prefix Sum",
+    "signals": [
+      "sum of elements between indices",
+      "range sum query",
+      "subarray sum equals k",
+      "number of subarrays with sum",
+      "product of array except self",
+      "running sum",
+      "cumulative sum",
+      "many queries on a fixed array",
+      "difference array"
+    ],
+    "noticeHints": [
+      "The same kind of range sum is asked for again and again on an array that does not change.",
+      "A brute-force version re-adds the same elements for every range."
+    ],
+    "keyInsight": "Precompute running totals once, so the sum of any range is the difference of two stored values, and a subarray with a target sum becomes a lookup of an earlier total.",
+    "dataStructures": ["prefix array", "hash map of prefix sums to counts"],
+    "steps": [
+      "Build an array where each entry is the sum of all elements up to that position.",
+      "Compute a range sum as the prefix at the right end minus the prefix just before the left end.",
+      "For counting subarrays with a target sum, keep a map of how often each prefix value has appeared.",
+      "At each position, look up the prefix minus the target in the map."
+    ],
+    "pitfalls": [
+      "Off-by-one errors on the left boundary of the range.",
+      "Forgetting to seed the map with a prefix of zero seen once."
+    ],
+    "examples": ["Range Sum Query - Immutable"],
+    "complexity": "O(n) to build, O(1) per query"
+  },
+    {
+    "id": "binary-search",
+    "name": "Binary Search (and Variations)",
+    "signals": [
+      "sorted array",
+      "rotated sorted array",
+      "search in a rotated array",
+      "find first and last position",
+      "find peak element",
+      "find minimum in rotated",
+      "O(log n)",
+      "lower bound",
+      "insert position"
+    ],
+    "noticeHints": [
+      "The input is sorted, or sorted but shifted or rotated.",
+      "The problem asks for a running time better than linear."
+    ],
+    "keyInsight": "At each step, one half of the search range can be ruled out, so decide which half still can contain the answer and halve the range each time.",
+    "dataStructures": ["two indices (low and high)"],
+    "steps": [
+      "Set low and high to cover the whole range.",
+      "Compute mid and compare it against the target or the neighbor.",
+      "Decide which half cannot contain the answer and discard it.",
+      "Repeat until the range is empty, and take care of which boundary you return."
+    ],
+    "pitfalls": [
+      "Infinite loops from updating low or high without moving past mid.",
+      "Overflow when computing mid in languages with fixed-size integers.",
+      "Using the wrong comparison when searching for the first or last occurrence."
+    ],
+    "examples": ["Search Insert Position"],
+    "complexity": "O(log n) time, O(1) space"
+  },
+  {
+    "id": "binary-search-on-answer",
+    "name": "Binary Search on the Answer",
+    "signals": [
+      "minimum possible maximum",
+      "minimize the maximum",
+      "maximize the minimum",
+      "minimum speed to finish",
+      "least capacity to ship",
+      "smallest divisor",
+      "split array into k subarrays",
+      "within d days",
+      "minimum number of days"
+    ],
+    "noticeHints": [
+      "The answer is a number within a known range, and bigger or smaller answers behave predictably.",
+      "Checking whether one specific value works is much easier than finding the best value directly."
+    ],
+    "keyInsight": "If a value works, then every larger (or smaller) value also works, so you can binary search the range of possible answers and test each candidate with a simple feasibility check.",
+    "dataStructures": ["two indices over the answer range", "a feasibility check function"],
+    "steps": [
+      "Work out the smallest and largest possible answers.",
+      "Write a function that checks whether a given value is feasible.",
+      "Binary search the range, moving toward the side that keeps feasible answers.",
+      "Return the boundary between feasible and not feasible."
+    ],
+    "pitfalls": [
+      "Setting the lower or upper bound of the answer range incorrectly.",
+      "Searching the wrong direction when minimizing versus maximizing."
+    ],
+    "examples": ["Sqrt(x)"],
+    "complexity": "O(n log range) time"
+  },
+     {
+    "id": "monotonic-stack",
+    "name": "Monotonic Stack",
+    "signals": [
+      "next greater element",
+      "next smaller element",
+      "previous greater",
+      "previous smaller",
+      "how many days until a warmer",
+      "largest rectangle in histogram",
+      "stock span",
+      "trapping rain water",
+      "for each element find the nearest"
+    ],
+    "noticeHints": [
+      "For each element you need the nearest element on one side that is bigger or smaller.",
+      "A brute-force version rescans to the right or left for every element."
+    ],
+    "keyInsight": "Keep a stack whose values stay in sorted order, and when a new element breaks that order, it resolves every stacked element it beats, so each element is pushed and popped once.",
+    "dataStructures": ["stack of indices or values"],
+    "steps": [
+      "Walk through the array and keep a stack of unresolved elements.",
+      "While the stack is not empty and the current element beats the top, pop the top and record its answer.",
+      "Push the current element.",
+      "Whatever remains on the stack at the end has no answer."
+    ],
+    "pitfalls": [
+      "Storing values when you actually need indices to compute distances.",
+      "Choosing strict versus non-strict comparison wrongly when there are equal values."
+    ],
+    "examples": ["Next Greater Element I"],
+    "complexity": "O(n) time, O(n) space"
+  },
+  {
+    "id": "cyclic-sort",
+    "name": "Cyclic Sort",
+    "signals": [
+      "numbers in the range 1 to n",
+      "array contains n numbers from 0 to n",
+      "find the missing number",
+      "find all missing numbers",
+      "first missing positive",
+      "find all duplicates in the array",
+      "without extra space",
+      "constant extra space"
+    ],
+    "noticeHints": [
+      "The values are small integers within a range that matches the array's length.",
+      "Each value has a natural position in the array, based on the value itself."
+    ],
+    "keyInsight": "If values lie in 1..n, each value belongs at index value minus one, so keep swapping each element to its correct spot, and whatever is out of place afterwards is the missing or duplicate value.",
+    "dataStructures": ["the input array itself", "one index pointer"],
+    "steps": [
+      "Start at index 0.",
+      "While the current value is in range and not at its correct index, swap it into place.",
+      "If it is already in place, or is a duplicate, move to the next index.",
+      "Scan the array afterwards to find positions holding the wrong value."
+    ],
+    "pitfalls": [
+      "Infinite loops when swapping with a duplicate that is already in its place.",
+      "Not checking that the value is within the valid range before using it as an index."
+    ],
+    "examples": ["Missing Number"],
+    "complexity": "O(n) time, O(1) space"
+  },
+      {
+    "id": "intervals",
+    "name": "Merge Intervals",
+    "signals": [
+      "merge overlapping intervals",
+      "insert interval",
+      "intervals overlap",
+      "meeting rooms",
+      "non-overlapping intervals",
+      "list of start and end times",
+      "minimum number of platforms",
+      "employee free time",
+      "[start, end]"
+    ],
+    "noticeHints": [
+      "The input is a set of ranges with a start and an end, and some of them may touch or overlap.",
+      "The order in which you look at the ranges decides how easy the problem is."
+    ],
+    "keyInsight": "After sorting by start time, any overlap can only be with the most recent interval you kept, so a single pass comparing the current start with the last end is enough.",
+    "dataStructures": ["sorted list of intervals", "result list", "min-heap (for counting simultaneous intervals)"],
+    "steps": [
+      "Sort the intervals by start time.",
+      "Keep the last interval in the result as the current one.",
+      "If the next interval starts before the current one ends, merge them by extending the end to the larger value.",
+      "Otherwise, add the next interval to the result and make it the current one."
+    ],
+    "pitfalls": [
+      "Forgetting to take the maximum of the two end times when merging.",
+      "Treating intervals that only touch at an endpoint wrongly, since it depends on whether touching counts as overlap."
+    ],
+    "examples": ["Summary Ranges"],
+    "complexity": "O(n log n) time because of sorting"
+  },
+  {
+    "id": "heap-top-k",
+    "name": "Heap / Top K Elements",
+    "signals": [
+      "kth largest element",
+      "kth smallest element",
+      "top k frequent",
+      "k closest points",
+      "k most frequent words",
+      "find the median from a data stream",
+      "merge k sorted lists",
+      "priority queue",
+      "k largest"
+    ],
+    "noticeHints": [
+      "You only care about the best few items, not about a fully ordered list.",
+      "A full sort would do more work than the question needs."
+    ],
+    "keyInsight": "Keep only k candidates in a heap of size k, so the weakest candidate is always at the top and easy to replace, which costs O(log k) per element instead of sorting everything.",
+    "dataStructures": ["min-heap or max-heap (priority queue)", "hash map for frequencies"],
+    "steps": [
+      "Choose the heap type: a min-heap of size k to keep the k largest, or a max-heap to keep the k smallest.",
+      "Push each element into the heap.",
+      "If the heap grows beyond k, remove the top element.",
+      "At the end, the heap holds the answer."
+    ],
+    "pitfalls": [
+      "Using the wrong heap type, so the kept elements are the opposite of what you need.",
+      "Forgetting that some languages only provide a min-heap, so values need to be negated for a max-heap."
+    ],
+    "examples": ["Last Stone Weight"],
+    "complexity": "O(n log k) time, O(k) space"
+  },
+    {
+    "id": "backtracking",
+    "name": "Backtracking",
+    "signals": [
+      "generate all permutations",
+      "generate all subsets",
+      "all possible combinations",
+      "return all valid",
+      "all possible ways",
+      "n-queens",
+      "sudoku",
+      "word search in a grid",
+      "partition string into",
+      "generate parentheses",
+      "combination sum"
+    ],
+    "noticeHints": [
+      "The problem asks for every valid arrangement, not just one answer or a count.",
+      "Each choice you make limits the choices that remain, and some partial choices can be abandoned early."
+    ],
+    "keyInsight": "Build the answer one choice at a time, and as soon as a partial choice can no longer lead to a valid answer, undo it and try the next option, so large parts of the search space are never explored.",
+    "dataStructures": ["recursion stack", "current path list", "used or visited array", "result list"],
+    "steps": [
+      "Define the state: the current partial answer and which choices are still available.",
+      "If the partial answer is complete, save a copy of it.",
+      "For each available choice, add it to the path and recurse.",
+      "After the recursive call returns, remove the choice to undo it, then try the next one."
+    ],
+    "pitfalls": [
+      "Saving a reference to the path instead of a copy, so later changes corrupt the saved result.",
+      "Forgetting to undo the choice after recursing.",
+      "Producing duplicate results when the input has repeated values and you did not skip them after sorting."
+    ],
+    "examples": ["Letter Case Permutation"],
+    "complexity": "Exponential, such as O(2^n) or O(n!) depending on the problem"
+  }
+    
+]
