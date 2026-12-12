@@ -88,3 +88,6 @@ pre {
   font-size: 11px;
   white-space: pre-wrap;
 }
+.hint-body {
+ white-space:pre-line;
+}

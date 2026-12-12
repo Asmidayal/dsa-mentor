@@ -71,7 +71,8 @@ function renderHints() {
     if (index < unlockedHints) {
       card.innerHTML = `
         <strong>Hint ${index + 1}: ${hint.title || ""}</strong>
-        <p>${hint.body || ""}</p>
+        <p class="hint-body">${hint.body || ""}</p>
+      
       `;
     } else {
       const locked = document.createElement("button");

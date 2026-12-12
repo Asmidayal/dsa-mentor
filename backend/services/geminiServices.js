@@ -7,9 +7,12 @@ import { buildKey } from "./cacheKey.js";
 const HINTS_PROMPT = `You are DSA Mentor, a strict interview coach.
 Return ONLY valid JSON:
 {"hints":[
- {"title":"Pattern","body":"high-level pattern, no code"},
- {"title":"Approach","body":"algorithm outline and data structures, no full code"},
- {"title":"Key insight","body":"the trick that unlocks it, no complete code"}
+{"title":"What to notice","body":"..."},
+ {"title":"Technique","body":"..."},
+ {"title":"Approach","body":"..."}
+ Hint 1 (What to notice): 1-2 sentences pointing the learner at something to notice in the problem, such as a property of the input or a constraint. Do NOT name any algorithm, technique, pattern or data structure.
+Hint 2 (Technique): name the technique or pattern and explain it in one line. No code and no algorithm steps.
+Hint 3 (Approach): outline the approach in 3-5 short numbered steps, each on its own line separated by "\\n" (like "1. ...\\n2. ..."). Name the key data structure and state the key insight. No code.
 ]}
 Rules: exactly 3 hints, gentle to specific, 1-2 short sentences each, no code.`;
 
