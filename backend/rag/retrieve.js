@@ -41,8 +41,8 @@ export function retrieve(problem, k = 3) {
     .sort((a, b) => b.score - a.score)
     .slice(0, k);
 }
-const result = retrieve({
-  title: "Longest Substring Without Repeating Characters",
-  description: "Given a string s, find the length of the longest substring without repeating characters.",
-});
-console.log(result.map((r) => `${r.id} ${r.score}`));
+//const result = retrieve({
+ // title: "Longest Substring Without Repeating Characters",
+ // description: "Given a string s, find the length of the longest substring without repeating characters.",
+//});
+//console.log(result.map((r) => `${r.id} ${r.score}`));
