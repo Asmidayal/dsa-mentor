@@ -4,7 +4,7 @@ import path from "path"; //helps build file paths in a cross-platform way
 const __dirname = path.dirname(fileURLToPath(import.meta.url)); //get directory name of current file  in folder.
 const PATTERNS_FILE = path.join(__dirname, "patterns", "patterns.json"); //gives full path of patterns.json file in patterns folder.
 const cards = JSON.parse(fs.readFileSync(PATTERNS_FILE, "utf8")); // rhs- read the file as text lhs-turns text into array of js object
-console.log(cards.length); //log the length of cards array in patterns.json file
+//console.log(cards.length); log the length of cards array in patterns.json file
 
 // normalise text
 function normalize(text) {
