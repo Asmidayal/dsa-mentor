@@ -3,6 +3,7 @@ const BASE = "https://dsa-mentor-qev6.onrender.com";
 const HINTS_API = `${BASE}/api/ai/hints`;
 const SOLUTION_API = `${BASE}/api/ai/solution`;
 
+
 const statusEl = document.getElementById("status");
 const problemEl = document.getElementById("problem");
 const platformEl = document.getElementById("platform");
@@ -62,6 +63,7 @@ async function getProblemFromTab() {
 
 function renderHints() {
   hintsEl.innerHTML = "";
+ 
   const hints = (help?.hints || []).slice(0, 3);
 
   hints.forEach((hint, index) => {
@@ -103,6 +105,7 @@ function renderSolution() {
     <p>${s.explanation || ""}</p>
     <pre><code>${s.code || ""}</code></pre>
   `;
+ 
   show(solutionEl);
 
   const c = help?.complexity || {};

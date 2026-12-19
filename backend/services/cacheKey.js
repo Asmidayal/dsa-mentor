@@ -1,6 +1,6 @@
 import crypto from "crypto";
 
-const PROMPT_VERSION = "v3";
+const PROMPT_VERSION = "v4";
 
 
 function slugFromUrl(url) {

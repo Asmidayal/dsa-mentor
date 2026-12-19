@@ -21,6 +21,7 @@ Rules: exactly 3 hints, gentle to specific, 1-2 short sentences each, no code.`;
 const SOLUTION_PROMPT = `You are DSA Mentor. Return ONLY valid JSON:
 {"solution":{"explanation":"short walkthrough","language":"C++","code":"complete runnable C++ solution"},
  "complexity":{"time":"O(...)","space":"O(...)","explanation":"one or two sentences"}}
+ If a reference pattern is provided and it fits this problem, use that approach and mention its pitfalls where relevant. Otherwise use the standard best approach.
 Keep the explanation under 5 sentences. If the statement is incomplete, assume the most standard version and say so.`;
 
 /* ---------- Config ---------- */
@@ -145,7 +146,8 @@ function buildPatternContext(matches) {
 Things to notice: ${(c.noticeHints || []).join(" ")}
 Key insight: ${c.keyInsight || ""}
 Data structures: ${(c.dataStructures || []).join(", ")}
-Typical steps: ${(c.steps || []).join(" ")}`;
+Typical steps: ${(c.steps || []).join(" ")};
+ Common pitfalls: ${(c.pitfalls || []).join(" ")}`;
   });
   return `\n\nReference patterns:\n${blocks.join("\n\n")}`;
 }
@@ -192,7 +194,15 @@ export function generateHints(problem) {
 
 export function generateSolution(problem) {
   return cached("solution", problem, async () => {
-    const out = await callGemini(SOLUTION_PROMPT, buildUserPrompt(problem), 2000);
+    let matches = [];
+try {
+  matches = retrieve(problem, 1); // the solution only needs the best-fitting pattern
+} catch (err) {
+  console.warn("[rag] retrieval failed:", err?.message);
+}
+const userPrompt = buildUserPrompt(problem) + buildPatternContext(matches);
+const out = await callGemini(SOLUTION_PROMPT, userPrompt, 2000);
+  //  const out = await callGemini(SOLUTION_PROMPT, buildUserPrompt(problem), 2000);
     return {
       solution: {
         explanation: out.solution?.explanation || "",
