@@ -10,8 +10,12 @@ const cards = JSON.parse(fs.readFileSync(PATTERNS_FILE, "utf8")); // rhs- read t
 function normalize(text) {
   return String(text || "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ") // replace every character that is not letter or digit into single space
-    .trim();
+    .replace(/[^a-z0-9]+/g, " ")// replace every character that is not letter or digit into single space
+     .trim()
+    .split(" ")
+    .map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w))
+    .join(" "); 
+    
 }
 function hasPhrase(text, phrase) {
   return ` ${normalize(text)} `.includes(` ${normalize(phrase)} `);

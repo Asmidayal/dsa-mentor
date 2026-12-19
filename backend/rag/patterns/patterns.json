@@ -9,7 +9,8 @@
       "palindrome",
       "reverse in place",
       "two numbers that add up",
-      "container with most water"
+      "container with most water",
+      "triplets"
     ],
     "noticeHints": [
       "The input is sorted, or order matters between two ends.",
@@ -62,12 +63,14 @@
     "id": "fast-slow-pointers",
     "name": "Fast Slow Pointers",
     "signals": [
-      "linked list",
-      "cycle detection",
-      "middle element",
-      "palindrome",
-      "remove duplicates"
-     
+   
+  "has a cycle",
+  "detect a cycle",
+  "start of the cycle",
+  "middle of the linked list",
+  "middle node",
+  "happy number",
+  "only one repeated number"
     ],
     "noticeHints": [
     "Unknown length or single-pass constraint",
@@ -103,7 +106,8 @@
       "first non-repeating",
       "group by",
       "seen before",
-      "subarray sum equals k"
+      "subarray sum equals k",
+      "add up to target"
     ],
     "noticeHints": [
       "You keep needing to ask whether you have seen a value before.",
@@ -263,7 +267,8 @@
       "smallest divisor",
       "split array into k subarrays",
       "within d days",
-      "minimum number of days"
+      "minimum number of days",
+      "minimum integer k"
     ],
     "noticeHints": [
       "The answer is a number within a known range, and bigger or smaller answers behave predictably.",
@@ -296,7 +301,9 @@
       "largest rectangle in histogram",
       "stock span",
       "trapping rain water",
-      "for each element find the nearest"
+      "for each element find the nearest",
+      "warmer temperature",
+      "days you have to wait"
     ],
     "noticeHints": [
       "For each element you need the nearest element on one side that is bigger or smaller.",
@@ -328,7 +335,8 @@
       "first missing positive",
       "find all duplicates in the array",
       "without extra space",
-      "constant extra space"
+      "constant extra space",
+      "in the range 1 n"
     ],
     "noticeHints": [
       "The values are small integers within a range that matches the array's length.",
@@ -429,7 +437,8 @@
       "word search in a grid",
       "partition string into",
       "generate parentheses",
-      "combination sum"
+      "combination sum",
+      "possible permutations"
     ],
     "noticeHints": [
       "The problem asks for every valid arrangement, not just one answer or a count.",
