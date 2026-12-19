@@ -39,7 +39,7 @@ export function retrieve(problem, k = 3) {
   return cards
     .map((card) => {
       const { score, matched } = scoreCard(card, problem);
-      return { id: card.id, name: card.name, score, matched };
+      return { id: card.id, name: card.name, score, matched,card};
     })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)

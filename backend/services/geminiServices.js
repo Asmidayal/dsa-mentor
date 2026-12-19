@@ -1,12 +1,13 @@
 import { GoogleGenAI } from "@google/genai";
 import { cacheGet, cacheSet } from "./redisClient.js";
 import { buildKey } from "./cacheKey.js";
-
+import { retrieve } from "../rag/retrieve.js";
 /* ---------- Prompts: split so hints come back fast ---------- */
 
 const HINTS_PROMPT = `You are DSA Mentor, a strict interview coach.
 Return ONLY valid JSON:
-{"hints":[
+{"pattern":"id of the reference pattern you based the hints on, or \\"none\\"",
+"hints":[
 {"title":"What to notice","body":"..."},
  {"title":"Technique","body":"..."},
  {"title":"Approach","body":"..."}
@@ -14,6 +15,7 @@ Return ONLY valid JSON:
 Hint 2 (Technique): name the technique or pattern and explain it in one line. No code and no algorithm steps.
 Hint 3 (Approach): outline the approach in 3-5 short numbered steps, each on its own line separated by "\\n" (like "1. ...\\n2. ..."). Name the key data structure and state the key insight. No code.
 ]}
+If reference patterns are provided, base the hints on the one that best fits this problem and ignore the rest. If none fits, use your own judgment and set "pattern" to "none". Even when a reference pattern is given, Hint 1 must never name it or any technique.
 Rules: exactly 3 hints, gentle to specific, 1-2 short sentences each, no code.`;
 
 const SOLUTION_PROMPT = `You are DSA Mentor. Return ONLY valid JSON:
@@ -134,20 +136,58 @@ async function cached(kind, problem, fn) {
 }
 
 /* ---------- Public API ---------- */
+// Turns the retrieved cards into a text block for the prompt.
+function buildPatternContext(matches) {
+  if (!matches.length) return "";
+  const blocks = matches.map((m, i) => {
+    const c = m.card;
+    return `Reference pattern ${i + 1} (id: ${c.id}) - ${c.name}
+Things to notice: ${(c.noticeHints || []).join(" ")}
+Key insight: ${c.keyInsight || ""}
+Data structures: ${(c.dataStructures || []).join(", ")}
+Typical steps: ${(c.steps || []).join(" ")}`;
+  });
+  return `\n\nReference patterns:\n${blocks.join("\n\n")}`;
+}
 
 export function generateHints(problem) {
   return cached("hints", problem, async () => {
-    const out = await callGemini(HINTS_PROMPT, buildUserPrompt(problem), 600);
+    // Retrieval must never break hints: if it fails, fall back to the plain prompt.
+    let matches = [];
+    try {
+      matches = retrieve(problem, 3);
+    } catch (err) {
+      console.warn("[rag] retrieval failed:", err?.message);
+    }
+
+    const userPrompt = buildUserPrompt(problem) + buildPatternContext(matches);
+    const out = await callGemini(HINTS_PROMPT, userPrompt, 800);
     const hints = Array.isArray(out.hints) ? out.hints.slice(0, 3) : [];
     // Don't pad with filler: it would be cached for days. Fail so the user can retry.
     if (hints.length < 3) throw new Error("Model returned fewer than 3 hints.");
+
+    // The pattern the model says it used, else the retriever's top match, else none.
+    const chosen = matches.find((m) => m.id === out.pattern) || matches[0];
     return {
+      pattern: chosen ? chosen.name : null,
       hints: hints.map((h, i) => ({
         title: h.title || `Hint ${i + 1}`,
         body: h.body || h.text || String(h),
       })),
     };
   });
+ // return cached("hints", problem, async () => {
+   // const out = await callGemini(HINTS_PROMPT, buildUserPrompt(problem), 600);
+   // const hints = Array.isArray(out.hints) ? out.hints.slice(0, 3) : [];
+    // Don't pad with filler: it would be cached for days. Fail so the user can retry.
+   // if (hints.length < 3) throw new Error("Model returned fewer than 3 hints.");
+    //return {
+     //hints: hints.map((h, i) => ({
+      //  title: h.title || `Hint ${i + 1}`,
+       // body: h.body || h.text || String(h),
+     // })),
+   // };
+  //});
 }
 
 export function generateSolution(problem) {

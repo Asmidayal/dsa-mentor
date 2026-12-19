@@ -1,6 +1,7 @@
 import crypto from "crypto";
 
-const PROMPT_VERSION = "v2"; // bump when you change a prompt, old entries are then ignored
+const PROMPT_VERSION = "v3";
+
 
 function slugFromUrl(url) {
   try {

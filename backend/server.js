@@ -1,10 +1,11 @@
-import dotenv from "dotenv";
+//import dotenv from "dotenv";
+import  "dotenv/config";
 import express from "express";
 import cors from "cors";
 //import dotenv from "dotenv";
 import aiRoutes from "./routes/aiRoutes.js";
 
-dotenv.config();
+//dotenv.config();
 
 const app = express();
 const port = Number(process.env.PORT) || 5000;

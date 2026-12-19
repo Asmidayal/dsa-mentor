@@ -7,8 +7,9 @@ export const redis = url
   ? new Redis(url, {
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false, // fail fast while disconnected
-      connectTimeout: 5000,
+      connectTimeout: 10000,
       commandTimeout: 1500, // a slow cache must never slow the API
+      tls: { servername: new URL(url).hostname },
       retryStrategy: (n) => Math.min(n * 500, 5000),
     })
   : null;
