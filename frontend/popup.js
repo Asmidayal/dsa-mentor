@@ -30,7 +30,13 @@ function setStatus(text) {
   statusEl.textContent = text;
   show(statusEl);
 }
-
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 function isSupportedUrl(url) {
   return ["leetcode.com", "geeksforgeeks.org", "codeforces.com", "hackerrank.com"].some(
     (host) => url.includes(host)
@@ -72,8 +78,9 @@ function renderHints() {
 
     if (index < unlockedHints) {
       card.innerHTML = `
-        <strong>Hint ${index + 1}: ${hint.title || ""}</strong>
-        <p class="hint-body">${hint.body || ""}</p>
+       <strong>Hint ${index + 1}: ${escapeHtml(hint.title)}</strong>
+  <p class="hint-body">${escapeHtml(hint.body)}</p>
+       
       
       `;
     } else {
@@ -102,8 +109,8 @@ function renderSolution() {
   const s = help?.solution || {};
   solutionEl.innerHTML = `
     <h3>Solution</h3>
-    <p>${s.explanation || ""}</p>
-    <pre><code>${s.code || ""}</code></pre>
+    <p>${escapeHtml(s.explanation) }</p>
+    <pre><code>${escapeHtml(s.code) }</code></pre>
   `;
  
   show(solutionEl);
@@ -111,9 +118,9 @@ function renderSolution() {
   const c = help?.complexity || {};
   complexityEl.innerHTML = `
     <h3>Complexity</h3>
-    <p><strong>Time:</strong> ${c.time || "—"}</p>
-    <p><strong>Space:</strong> ${c.space || "—"}</p>
-    <p>${c.explanation || ""}</p>
+    <p><strong>Time:</strong> ${escapeHtml(c.time) || "—"}</p>
+    <p><strong>Space:</strong> ${escapeHtml(c.space) || "—"}</p>
+    <p>${escapeHtml(c.explanation) || ""}</p>
   `;
   show(complexityEl);
 }
